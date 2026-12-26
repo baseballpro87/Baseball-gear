@@ -14,19 +14,20 @@
   --paper: #eef5fb;
   --paper-2: #d9e6f2;
   --card: #ffffff;
-  --ink: #172033;
+  --ink: #142033;
   --muted: #4d5d70;
-  --field: #0f5c38;
-  --field-deep: #0a3322;
-  --clay: #c41e3a;
-  --clay-deep: #8e1428;
-  --stitch: #c41e3a;
-  --line: #d3e0ec;
-  --good: #0f5c38;
-  --warn: #8e1428;
-  --gold: #d4a017;
-  --shadow: 0 18px 40px rgba(15, 40, 70, 0.1);
-  --radius: 18px;
+  --field: #1c3f6e;
+  --field-deep: #0b1f3a;
+  --clay: #1c3f6e;
+  --clay-deep: #122844;
+  --stitch: #c9a227;
+  --line: #d5e1ec;
+  --good: #1c3f6e;
+  --warn: #8a5a12;
+  --gold: #c9a227;
+  --shadow: 0 10px 30px rgba(12, 36, 58, 0.08);
+  --shadow-hover: 0 16px 36px rgba(12, 36, 58, 0.14);
+  --radius: 20px;
   --max: 1120px;
 }
 
@@ -35,9 +36,15 @@ html { scroll-behavior: smooth; }
 body {
   margin: 0;
   color: var(--ink);
-  background: linear-gradient(180deg, #dcecf8 0%, #eef5fb 240px, #f7fbfe 100%);
+  background:
+    radial-gradient(circle at 50% -10%, rgba(255, 255, 255, 0.92), transparent 42%),
+    linear-gradient(180deg, #d9e4f2 0%, #eef3f9 280px, #f7f9fc 100%);
   font-family: "Source Sans 3", "Segoe UI", sans-serif;
-  line-height: 1.6;
+  line-height: 1.65;
+}
+:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 3px;
 }
 img, svg { max-width: 100%; }
 a { color: var(--field); }
@@ -67,10 +74,10 @@ a.btn-ghost:hover { color: white; }
   position: sticky;
   top: 0;
   z-index: 10;
-  background: #0a3322;
+  background: #0b1f3a;
   color: #f7fbff;
-  border-bottom: 4px solid var(--clay);
-  box-shadow: 0 3px 0 var(--gold);
+  border-bottom: 3px solid var(--gold);
+  box-shadow: 0 2px 0 #f3e2b3, 0 10px 24px rgba(11, 31, 58, 0.18);
 }
 .header-inner, .wrap, .footer-inner {
   width: min(var(--max), calc(100% - 32px));
@@ -81,7 +88,7 @@ a.btn-ghost:hover { color: white; }
   align-items: center;
   justify-content: space-between;
   gap: 16px;
-  min-height: 72px;
+  min-height: 78px;
 }
 .brand {
   display: flex;
@@ -115,15 +122,15 @@ a.btn-ghost:hover { color: white; }
 .brand strong {
   display: block;
   font-family: Oswald, sans-serif;
-  letter-spacing: 0.03em;
-  font-size: 1.05rem;
+  letter-spacing: 0.04em;
+  font-size: 1.12rem;
   font-weight: 600;
   line-height: 1.15;
   max-width: 16rem;
 }
 .brand span {
   display: block;
-  color: #d5e6dc;
+  color: #d5deea;
   font-size: 0.82rem;
 }
 
@@ -139,59 +146,97 @@ a.btn-ghost:hover { color: white; }
 .nav {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px 14px;
+  gap: 4px;
   justify-content: flex-end;
 }
 .nav a {
   color: #f7fbff;
   text-decoration: none;
-  font-size: 0.95rem;
+  font-size: 0.92rem;
+  font-weight: 600;
+  padding: 7px 10px;
+  border-radius: 999px;
 }
 .nav a[aria-current="page"],
-.nav a:hover { color: #ffd27a; }
+.nav a:hover {
+  color: #0b1f3a;
+  background: #f0d48a;
+}
 
 .hero {
-  padding: 48px 0 28px;
+  position: relative;
+  padding: 108px 0 32px;
+}
+.year-mark {
+  position: absolute;
+  top: 14px;
+  left: 0;
+  width: min(58%, 620px);
+  margin: 0;
+  z-index: 0;
+  pointer-events: none;
+  user-select: none;
+  text-align: center;
+  font-family: Oswald, sans-serif;
+  font-weight: 600;
+  font-size: clamp(5.4rem, 11vw, 8.6rem);
+  letter-spacing: 0.08em;
+  line-height: 0.9;
+  color: rgba(28, 63, 110, 0.13);
 }
 .hero-grid, .split, .cards, .stamp-grid, .footer-grid {
   display: grid;
   gap: 20px;
 }
-.hero-grid { grid-template-columns: 1.2fr 0.8fr; align-items: center; }
+.hero-grid { position: relative; z-index: 1; grid-template-columns: 1.2fr 0.8fr; align-items: center; }
 .kicker {
-  display: inline-block;
-  margin: 0 0 10px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 12px;
   color: var(--clay-deep);
   font-weight: 700;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
-  font-size: 0.78rem;
+  font-size: 0.74rem;
+}
+.kicker::before {
+  content: "";
+  width: 18px;
+  height: 2px;
+  background: var(--gold);
 }
 h1, h2, h3 {
   font-family: Oswald, sans-serif;
-  letter-spacing: 0.02em;
-  line-height: 1.15;
+  letter-spacing: 0.015em;
+  line-height: 1.12;
   margin: 0 0 12px;
+  font-weight: 600;
 }
-h1 { font-size: clamp(2.4rem, 5vw, 4.2rem); }
-h2 { font-size: clamp(1.7rem, 3vw, 2.3rem); }
-h3 { font-size: 1.25rem; }
-.lede { font-size: 1.15rem; color: #314056; max-width: 42rem; }
+h1 { font-size: clamp(2.35rem, 4.6vw, 3.8rem); line-height: 1.18; }
+h2 { font-size: clamp(1.65rem, 2.8vw, 2.15rem); }
+h3 { font-size: 1.28rem; }
+.lede { font-size: 1.12rem; color: #314056; max-width: 40rem; }
 .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 22px; }
 .btn, button.btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-height: 46px;
-  padding: 0 18px;
+  min-height: 48px;
+  padding: 0 20px;
   border-radius: 999px;
   border: 0;
   text-decoration: none;
   font: inherit;
   font-weight: 700;
   cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease, box-shadow 0.15s ease, transform 0.15s ease;
 }
-.btn-primary { background: var(--clay); color: white; }
+.btn-primary {
+  background: var(--clay);
+  color: white;
+  box-shadow: 0 8px 18px rgba(28, 63, 110, 0.22);
+}
 .btn-primary:hover { background: var(--clay-deep); color: white; }
 .btn-secondary { background: var(--field); color: white; }
 .btn-secondary:hover { background: var(--field-deep); color: white; }
@@ -211,7 +256,37 @@ h3 { font-size: 1.25rem; }
   border-radius: var(--radius);
   box-shadow: var(--shadow);
 }
-.diamond-card { padding: 22px; }
+.diamond-card {
+  padding: 26px;
+  border-top: 4px solid var(--clay);
+}
+.diamond-card ol {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  counter-reset: check;
+}
+.diamond-card li {
+  counter-increment: check;
+  display: grid;
+  grid-template-columns: 28px 1fr;
+  gap: 10px;
+  align-items: start;
+  margin: 0.55rem 0;
+}
+.diamond-card li::before {
+  content: counter(check);
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: #f4f7fb;
+  color: var(--field);
+  border: 1px solid #d5e0ee;
+  font-weight: 700;
+  font-size: 0.85rem;
+}
 .diamond-stage {
   height: 230px;
   display: grid;
@@ -224,8 +299,8 @@ h3 { font-size: 1.25rem; }
   position: relative;
   transform: rotate(45deg);
   background:
-    linear-gradient(135deg, #1f7a4d, #0f5c38);
-  border: 8px solid #c41e3a;
+    linear-gradient(135deg, #2a5488, #1c3f6e);
+  border: 8px solid #c9a227;
   border-radius: 18px;
   box-shadow: 0 0 0 3px var(--gold);
 }
@@ -251,19 +326,51 @@ h3 { font-size: 1.25rem; }
   box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.35);
 }
 
-.section { padding: 18px 0 42px; }
+.section { padding: 22px 0 48px; }
 .cards { grid-template-columns: repeat(3, 1fr); }
-.card { padding: 22px; }
+.card {
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  min-height: 100%;
+  transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+}
+.card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-hover);
+  border-color: #c9d6e6;
+}
+.card-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 14px;
+  display: grid;
+  place-items: center;
+  margin-bottom: 14px;
+  background: #f4f7fb;
+  color: var(--field);
+  border: 1px solid #d5e0ee;
+}
+.card-icon svg { width: 24px; height: 24px; }
 .card p, .panel p, .note p { color: #314056; }
-.card a { font-weight: 700; text-decoration: none; }
+.card a {
+  font-weight: 700;
+  text-decoration: none;
+  margin-top: auto;
+  padding-top: 8px;
+}
+.card a::after { content: " →"; }
 
-.page-hero { padding: 36px 0 8px; }
+.page-hero { padding: 42px 0 10px; }
 .page-hero p { max-width: 46rem; color: #314056; }
 
-.panel, .tool, .note { padding: 22px; margin: 18px 0; }
+.panel, .tool, .note { padding: 24px; margin: 18px 0; }
+.panel { border-top: 3px solid #e7eef6; }
+.tool { border-top: 3px solid var(--gold); }
 .note {
-  background: #fff7f8;
-  border-color: #f0c2cb;
+  background: #fffaf0;
+  border-color: #ead9b0;
+  border-left: 4px solid var(--gold);
 }
 .note strong { color: var(--warn); }
 
@@ -272,8 +379,8 @@ h3 { font-size: 1.25rem; }
 .stamp {
   padding: 18px;
   border-radius: 16px;
-  background: #f4faf7;
-  border: 1px dashed #b7d4c4;
+  background: #f7f9fc;
+  border: 1px solid #d5e0ee;
 }
 .stamp b {
   display: inline-block;
@@ -297,7 +404,13 @@ th, td {
   border-bottom: 1px solid var(--line);
   vertical-align: top;
 }
-th { background: #e7f2eb; font-size: 0.92rem; }
+th {
+  background: #e7eef6;
+  font-size: 0.86rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+tbody tr:nth-child(even) td { background: #f8fbfd; }
 tr:last-child td { border-bottom: 0; }
 
 ul.clean, ol.clean { padding-left: 1.2rem; }
@@ -315,12 +428,12 @@ ul.clean li, ol.clean li { margin: 0.35rem 0; }
 }
 .tool select, .tool input[type="number"] {
   width: 100%;
-  min-height: 44px;
-  border: 1px solid var(--line);
+  min-height: 46px;
+  border: 1px solid #c5d5e4;
   border-radius: 12px;
   padding: 8px 12px;
   font: inherit;
-  background: white;
+  background: #fbfdff;
 }
 .result {
   margin-top: 16px;
@@ -340,9 +453,15 @@ ul.clean li, ol.clean li { margin: 0.35rem 0; }
   border-bottom: 1px solid var(--line);
 }
 .checklist li:last-child { border-bottom: 0; }
-.checklist input { margin-top: 5px; width: 18px; height: 18px; }
+.checklist input {
+  margin-top: 5px;
+  width: 18px;
+  height: 18px;
+  accent-color: var(--field);
+}
+.checklist label { cursor: pointer; }
 .progress {
-  height: 10px;
+  height: 8px;
   background: var(--paper-2);
   border-radius: 999px;
   overflow: hidden;
@@ -352,23 +471,31 @@ ul.clean li, ol.clean li { margin: 0.35rem 0; }
   display: block;
   height: 100%;
   width: 0;
-  background: var(--field);
+  background: linear-gradient(90deg, var(--field), #3d6ea8);
 }
 
 .sources { font-size: 0.95rem; color: var(--muted); }
 .site-footer {
-  margin-top: 24px;
+  margin-top: 28px;
   background: var(--field-deep);
-  color: #e7f2ec;
-  padding: 32px 0;
-  border-top: 4px solid var(--clay);
-  box-shadow: inset 0 3px 0 var(--gold);
+  color: #e7eef6;
+  padding: 36px 0;
+  border-top: 3px solid var(--gold);
+  box-shadow: inset 0 2px 0 #f3e2b3;
 }
-.footer-grid { grid-template-columns: 1.4fr 1fr; }
-.site-footer a { color: #ffd27a; }
-.site-footer p { color: #d5e6dc; }
+.footer-grid { grid-template-columns: 1.4fr 1fr; align-items: start; }
+.site-footer h2 { font-size: 1.6rem; }
+.site-footer a { color: #f0d48a; text-decoration: none; font-weight: 700; }
+.site-footer a:hover { color: white; }
+.site-footer p { color: #d5deea; }
 
 @media (max-width: 860px) {
+  .hero { padding-top: 102px; }
+  .year-mark {
+    top: 12px;
+    width: 100%;
+    font-size: clamp(4.1rem, 19vw, 5.4rem);
+  }
   .hero-grid, .split, .cards, .stamp-grid, .footer-grid, .tool .fields {
     grid-template-columns: 1fr;
   }
@@ -378,7 +505,7 @@ ul.clean li, ol.clean li { margin: 0.35rem 0; }
     position: absolute;
     left: 16px;
     right: 16px;
-    top: 72px;
+    top: 78px;
     background: var(--field-deep);
     border: 1px solid rgba(247, 251, 255, 0.18);
     border-radius: 16px;
@@ -390,7 +517,11 @@ ul.clean li, ol.clean li { margin: 0.35rem 0; }
 
 .page-block { padding-top: 12px; }
 #home, #start, #bats, #sizing, #gloves, #cleats, #safety, #travel, #care, #about {
-  scroll-margin-top: 88px;
+  scroll-margin-top: 96px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .card, .btn, button.btn { transition: none; }
+  .card:hover { transform: none; }
 }
 
 main,
@@ -398,45 +529,29 @@ main,
   position: relative;
   z-index: 2;
 }
-.snow {
+.fireworks {
   position: fixed;
   inset: 0;
-  z-index: 1;
   pointer-events: none;
-  overflow: hidden;
-}
-.flake {
-  position: absolute;
-  top: -24px;
-  color: #6f97b8;
-  line-height: 1;
-  text-shadow:
-    0 0 2px #ffffff,
-    0 0 6px rgba(255, 255, 255, 0.9);
-  animation-name: snowfall;
-  animation-timing-function: linear;
-  animation-iteration-count: infinite;
-  will-change: transform;
-}
-@keyframes snowfall {
-  0% { transform: translate3d(0, -10vh, 0); }
-  100% { transform: translate3d(var(--drift), 110vh, 0); }
+  z-index: 1;
+  width: 100%;
+  height: 100%;
 }
 @media (prefers-reduced-motion: reduce) {
-  .snow { display: none; }
+  .fireworks { display: none; }
   html { scroll-behavior: auto; }
 }
 
   </style>
 </head>
 <body>
-  <div class="snow" id="snow" aria-hidden="true"></div>
+  <canvas class="fireworks" id="fireworks" aria-hidden="true"></canvas>
   <a class="skip" href="#home">Skip to content</a>
   <header class="site-header">
     <div class="header-inner">
       <a class="brand" href="#home">
         <span class="brand-mark" aria-hidden="true"></span>
-        <span><strong>baseball-gear</strong><span>Baseball gear guide</span></span>
+        <span><strong>baseball-gear</strong><span>Baseball gear guide · 2027</span></span>
       </a>
       <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
       <nav class="nav" id="site-nav">
@@ -455,7 +570,8 @@ main,
 
   <main id="main">
 <div id="home">
-<section class="hero wrap">
+    <section class="hero wrap">
+      <p class="year-mark" aria-hidden="true">2027</p>
       <div class="hero-grid">
         <div>
           <p class="kicker">For parents, players, and coaches</p>
@@ -477,7 +593,7 @@ main,
               <span class="mound"></span>
             </div>
           </div>
-          <ol class="clean">
+          <ol>
             <li>Which league stamp the bat needs</li>
             <li>Whether the helmet has a NOCSAE stamp</li>
             <li>Whether metal cleats are allowed</li>
@@ -492,31 +608,37 @@ main,
       <h2>Guides for the gear that causes the most confusion</h2>
       <div class="cards">
         <article class="card">
+          <span class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.1 2.8c1-.9 2.6-.9 3.6.1l.4.4c1 1 1 2.6.1 3.6L10.2 18.8l-3.8 1.3 1.3-3.8L17.1 2.8z"/><circle fill="currentColor" cx="5.4" cy="18.8" r="1.7"/></svg></span>
           <h3>Bat rules</h3>
           <p>USABat, USSSA, and BBCOR are different stamps. The wrong stamp can keep a player out of the batter’s box.</p>
           <a href="#bats">Read the bat rules</a>
         </article>
         <article class="card">
+          <span class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M7 11V7a2 2 0 0 1 4 0v3"/><path d="M11 10V6a2 2 0 0 1 4 0v5"/><path d="M15 11V8a2 2 0 1 1 4 0v6c0 4-2.5 7-7 7H9c-3 0-5-2-5-5v-3a2 2 0 0 1 3-1.7"/></svg></span>
           <h3>Gloves by position</h3>
           <p>Infield, outfield, pitcher, first base, and catcher gloves are built for different jobs. Fit matters more than the brand name.</p>
           <a href="#gloves">Choose a glove</a>
         </article>
         <article class="card">
+          <span class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="9" width="18" height="11" rx="2"/><path d="M8 9V7.2A2.2 2.2 0 0 1 10.2 5h3.6A2.2 2.2 0 0 1 16 7.2V9"/><path d="M3 13.5h18"/></svg></span>
           <h3>Travel weekends</h3>
           <p>Travel ball adds hotel bags, weather, backup gear, and tournament rules that can differ from the home league.</p>
           <a href="#travel">Pack for travel ball</a>
         </article>
         <article class="card">
+          <span class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 13.2h9.2l2.4-3.4H20v3.4h1.2v3.1H3.5v-3.1z"/><path d="M6.2 16.3v2.2M11 16.3v2.2M16.2 16.3v2.2"/></svg></span>
           <h3>Cleats</h3>
           <p>Most youth players need molded cleats. Metal spikes show up later, and only when the league allows them.</p>
           <a href="#cleats">Pick the right cleats</a>
         </article>
         <article class="card">
+          <span class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 13a7 7 0 0 1 14 0v2H5v-2z"/><path d="M4 15h16v2a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-2z"/><path d="M12 6v2"/></svg></span>
           <h3>Helmets and catcher’s gear</h3>
           <p>Safety gear has to fit, stay intact, and meet the league’s certification rules. A loose helmet is the wrong size.</p>
           <a href="#safety">Review safety gear</a>
         </article>
         <article class="card">
+          <span class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3l1.6 4.2L18 9l-4.4 1.8L12 15l-1.6-4.2L6 9l4.4-1.8L12 3z"/><path d="M18 14l.8 2.1L21 17l-2.2.9L18 20l-.8-2.1L15 17l2.2-.9L18 14z"/></svg></span>
           <h3>Care and replacement</h3>
           <p>A glove, bat, or helmet lasts longer with simple care. Some damage means the item should come off the field.</p>
           <a href="#care">Keep gear game-ready</a>
@@ -1211,29 +1333,162 @@ if (finder) {
 }
 
 
-const snow = document.getElementById("snow");
+const fireworks = document.getElementById("fireworks");
 const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
-function startSnow() {
-  if (!snow || reduceMotion.matches) return;
-  snow.replaceChildren();
-  const count = window.innerWidth < 700 ? 36 : 70;
-  for (let i = 0; i < count; i += 1) {
-    const flake = document.createElement("span");
-    flake.className = "flake";
-    flake.textContent = i % 3 === 0 ? "❅" : "❄";
-    flake.style.left = `${Math.random() * 100}%`;
-    flake.style.fontSize = `${12 + Math.random() * 16}px`;
-    flake.style.opacity = String(0.7 + Math.random() * 0.3);
-    flake.style.animationDuration = `${7 + Math.random() * 9}s`;
-    flake.style.animationDelay = `${-Math.random() * 12}s`;
-    flake.style.setProperty("--drift", `${Math.round((Math.random() - 0.5) * 80)}px`);
-    snow.appendChild(flake);
+function startFireworks() {
+  if (!fireworks || reduceMotion.matches) return;
+  const ctx = fireworks.getContext("2d");
+  const colors = ["#c9a227", "#1c3f6e", "#d4af37", "#2f5f96", "#e0b84a", "#3d6ea8"];
+  let rockets = [];
+  let particles = [];
+  let lastLaunch = 0;
+
+  const resize = () => {
+    fireworks.width = window.innerWidth;
+    fireworks.height = window.innerHeight;
+  };
+
+  const isMobile = () => window.innerWidth < 700;
+
+  const launch = () => {
+    rockets.push({
+      x: fireworks.width * (0.06 + Math.random() * 0.88),
+      y: fireworks.height + 8,
+      targetY: fireworks.height * (0.08 + Math.random() * 0.48),
+      vy: -(5.2 + Math.random() * 2.1),
+      color: colors[Math.floor(Math.random() * colors.length)]
+    });
+  };
+
+  const burst = (x, y, color) => {
+    const count = isMobile() ? 34 : 48;
+    particles.push({
+      x,
+      y,
+      vx: 0,
+      vy: 0,
+      life: 1,
+      color,
+      size: isMobile() ? 8 : 11,
+      flash: true
+    });
+    for (let ring = 0; ring < 2; ring += 1) {
+      const ringCount = ring === 0 ? count : Math.round(count * 0.55);
+      for (let i = 0; i < ringCount; i += 1) {
+        const angle = (Math.PI * 2 * i) / ringCount + (Math.random() - 0.5) * 0.16;
+        const speed = (ring === 0 ? 2.1 : 1.1) + Math.random() * (ring === 0 ? 2.8 : 1.4);
+        particles.push({
+          x,
+          y,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed,
+          life: 1,
+          color,
+          size: 2.1 + Math.random() * 1.8
+        });
+      }
+    }
+  };
+
+  const frame = (time) => {
+    ctx.clearRect(0, 0, fireworks.width, fireworks.height);
+    const gap = isMobile() ? 280 : 180;
+    const maxRockets = isMobile() ? 6 : 10;
+    if (time - lastLaunch > gap && rockets.length < maxRockets) {
+      launch();
+      launch();
+      if (Math.random() > 0.4) launch();
+      if (!isMobile() && Math.random() > 0.45) launch();
+      lastLaunch = time;
+    }
+
+    rockets = rockets.filter((rocket) => {
+      rocket.y += rocket.vy;
+      rocket.vy += 0.018;
+      ctx.globalAlpha = 0.72;
+      ctx.fillStyle = rocket.color;
+      ctx.beginPath();
+      ctx.arc(rocket.x, rocket.y, 2.1, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.globalAlpha = 0.28;
+      ctx.beginPath();
+      ctx.arc(rocket.x, rocket.y + 10, 1.3, 0, Math.PI * 2);
+      ctx.fill();
+      if (rocket.y <= rocket.targetY) {
+        burst(rocket.x, rocket.y, rocket.color);
+        return false;
+      }
+      return rocket.y > -20;
+    });
+
+    if (particles.length > 1400) particles = particles.slice(-1400);
+    particles = particles.filter((particle) => particle.life > 0.03);
+    particles.forEach((particle) => {
+      const prevX = particle.x;
+      const prevY = particle.y;
+      particle.x += particle.vx;
+      particle.y += particle.vy;
+      if (!particle.flash) {
+        particle.vy += 0.03;
+        particle.vx *= 0.992;
+      }
+      particle.life *= particle.flash ? 0.9 : 0.978;
+      ctx.strokeStyle = particle.color;
+      ctx.fillStyle = particle.color;
+      if (particle.flash) {
+        ctx.globalAlpha = particle.life * 0.45;
+        ctx.beginPath();
+        ctx.arc(particle.x, particle.y, particle.size * particle.life, 0, Math.PI * 2);
+        ctx.fill();
+      } else {
+        ctx.globalAlpha = particle.life * 0.72;
+        ctx.lineWidth = particle.size;
+        ctx.lineCap = "round";
+        ctx.beginPath();
+        ctx.moveTo(prevX, prevY);
+        ctx.lineTo(particle.x, particle.y);
+        ctx.stroke();
+      }
+    });
+    ctx.globalAlpha = 1;
+    requestAnimationFrame(frame);
+  };
+
+  resize();
+  window.addEventListener("resize", resize);
+  launch();
+  launch();
+  launch();
+  launch();
+  if (!isMobile()) {
+    launch();
+    launch();
   }
+  requestAnimationFrame(frame);
 }
 
-startSnow();
-window.addEventListener("resize", startSnow);
+startFireworks();
+
+const sectionIds = ["home", "start", "bats", "sizing", "gloves", "cleats", "safety", "travel", "care"];
+const navLinks = [...document.querySelectorAll(".nav a")];
+
+function markCurrentSection() {
+  const marker = window.scrollY + 120;
+  let current = "home";
+  sectionIds.forEach((id) => {
+    const section = document.getElementById(id);
+    if (section && section.offsetTop <= marker) current = id;
+  });
+  navLinks.forEach((link) => {
+    const active = link.getAttribute("href") === `#${current}`;
+    if (active) link.setAttribute("aria-current", "page");
+    else link.removeAttribute("aria-current");
+  });
+}
+
+window.addEventListener("scroll", markCurrentSection, { passive: true });
+markCurrentSection();
 
 document.querySelectorAll('.nav a').forEach((link) => {
   link.addEventListener('click', () => {
